@@ -217,3 +217,7 @@ Ogni voce: data e ora, cosa è stato fatto, cosa resta, cosa deve decidere Ivan.
 ## 18/12/2026 · LoyalPay: le quattro richieste di Toscani
 - ADR-060: selezione su due dimensioni (probabilità di completare il piano ed effetto netto del premio), quattro gruppi di clienti, regola di invito con i motivi, economia del piano parametrica, fondo rischi a 1,5 volte la perdita attesa con stress, chi rallenta allunga il piano.
 - `premio-anticipato.ts` con test: ritrova i 155 € dell'esempio della proposta; su dati sintetici la regola combinata completa il 68% dei piani (54% a caso) e trattiene 64 carte in più ogni 1.000 premiate (42 con la sola probabilità di completare).
+
+## 18/12/2026 · Data strategy e modelli per lo SteeCo
+- Documento tecnico per Francesco e Claudio (Word, sorgente in `tools/presentazioni/steeco-data-strategy/documento-tecnico.cjs`): problema formale (μ₁, τ, regola congiunta), principi e modalità di accesso ai dati, architettura a zone con il registro del wallet come fonte delle etichette, modelli e risultati sintetici, come apprende (riaddestramento mensile, controllo ed esplorazione contro l'auto-conferma, champion e challenger), cancelli di fiducia, limiti.
+- Slide divulgative per lo SteeCo (`steeco-data-strategy/build.cjs`), chiuse dalla purpose. Aggiunta la purpose anche alle quattro risposte per Promotica (v1.1).

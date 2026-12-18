@@ -1,4 +1,4 @@
-// LoyalPay · le quattro risposte di FinGroove per Promotica · v1 · 18/12/2026
+// LoyalPay · le quattro risposte di FinGroove per Promotica · v1.1 · 18/12/2026 (aggiunta la purpose in chiusura)
 // Numbers from services/retail-analytics/src/premio-anticipato.ts (ADR-060), synthetic data, averages of four sets.
 const pptxgen = require('pptxgenjs');
 const path = require('node:path');
@@ -187,5 +187,17 @@ s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 4.55, y: 5.0, w: 0.9, h: 0.27, re
 s.addImage({ path: LOGO, x: 4.6, y: 5.045, w: 0.8, h: 0.197, altText: 'Logo FinGroove' });
 tx(s, 'Insieme, la fedeltà si premia prima.', { x: 5.6, y: 5.0, w: 4, h: 0.27, fontSize: 11, bold: true, color: C.amber, valign: 'middle' });
 s.addNotes('Tre fasi, si passa alla successiva solo con risultati chiari. Per misurare con sicurezza 5 punti di permanenza in più servono circa 900 carte invitate e 900 di controllo. Richiesta concreta: un’ora con il vostro IT entro gennaio.');
+
+
+// 7 · Purpose (sempre l'ultima slide)
+sec('Chiusura');
+s = pres.addSlide({ masterName: 'COVER', sectionTitle: 'Chiusura' });
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 3.75, y: 0.75, w: 2.5, h: 0.72, rectRadius: 0.14, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF' } });
+s.addImage({ path: LOGO, x: 4.05, y: 0.93, w: 1.9, h: 1.9 * 0.246, altText: 'Logo FinGroove' });
+tx(s, 'IL NOSTRO PERCHÉ', { x: 1, y: 1.85, w: 8, h: 0.3, fontSize: 11, bold: true, color: C.amber, align: 'center', charSpacing: 4 });
+tx(s, [{ text: 'Facciamo tornare il valore', options: { color: 'FFFFFF', breakLine: true } }, { text: 'a chi lo crea.', options: { color: C.amber } }], { x: 0.7, y: 2.2, w: 8.6, h: 1.3, fontSize: 36, bold: true, align: 'center', valign: 'middle', lineSpacingMultiple: 0.95 });
+tx(s, 'Il cliente che resta fedele crea valore per l’insegna ogni settimana: il premio prima glielo restituisce subito.', { x: 1.4, y: 3.65, w: 7.2, h: 0.6, fontSize: 12.5, color: C.sub, align: 'center' });
+tx(s, 'Fin + Mar + Tech = OneGroove', { x: 1, y: 4.45, w: 8, h: 0.3, fontSize: 10, bold: true, color: C.teal, align: 'center', charSpacing: 2 });
+s.addNotes('Chiusura sulla purpose di FinGroove: il valore della fedeltà torna al cliente prima, non alla fine.');
 
 (async () => { await pres.writeFile({ fileName: OUT }); await applyTheme(OUT, THEME); console.log('ok', OUT); })();
