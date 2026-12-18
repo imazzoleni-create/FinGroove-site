@@ -1,0 +1,11 @@
+FinGroove Developers: accesso su richiesta, approvazione con invito, documentazione API e sandbox riservate (ADR-057)
+
+- /accesso: modulo pubblico (nome, email di lavoro, azienda, uso, motivo, informativa), campo nascosto anti-bot, 5 richieste l'ora per connessione senza salvare l'IP, una sola richiesta in attesa per email
+- /richieste (amministratori): approva con un invito di 72 ore su un ambiente e ruolo scelto, link e bozza di email da inviare a mano; rifiuta con nota interna; cancella i dati
+- /sviluppatori, /sviluppatori/api, /sviluppatori/openapi.json: area riservata con come iniziare, ambienti, primo invio di eventi e riferimento API raggruppato e ricercabile
+- tools/devportal/genera-api-reference.py: riferimento compatto dal contratto OpenAPI, senza nomi di clienti né numeri di ADR; test di allineamento
+- Voci «Richieste di accesso» e «Developers» nella navigazione della sandbox
+
+Agent: sviluppo
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BBvRzgvrYpoqCM4ZdkgiDY
