@@ -1,24 +1,7 @@
-FinGroove - sito - v3 - 2026-12-16
-
-Contenuto
-- index.html : il sito, un file unico (logo incluso)
-- CNAME      : dice a GitHub Pages il dominio (www.fingroove.it)
-- .nojekyll  : pubblica i file così come sono
-
-
-Pubblicazione su GitHub Pages
-1. Nuovo repository PUBBLICO, ad es. "fingroove-site" (con il piano gratuito Pages
-   funziona solo su repository pubblici). Caricare i tre file nella radice.
-2. Settings > Pages > Source: "Deploy from a branch", branch main, cartella / (root).
-3. Settings > Pages > Custom domain: www.fingroove.it, poi "Enforce HTTPS" quando disponibile.
-
-DNS su Register.it (pannello del dominio fingroove.it > DNS)
-- Record A  per @ (fingroove.it), quattro righe:
-    185.199.108.153
-    185.199.109.153
-    185.199.110.153
-    185.199.111.153
-- Record CNAME per www  ->  <utente-github>.github.io   (es. imazzoleni-create.github.io)
-- Eliminare i vecchi record A/CNAME di @ e www che puntano al vecchio hosting.
-- NON toccare i record MX e TXT: servono alla posta.
-La propagazione può richiedere fino a 24 ore. fingroove.it verrà reindirizzato a www.fingroove.it.
+FinGroove - sito v5 (18/12/2026)
+Novità v5: la sezione 04 · Developers diventa «Due porte, un solo accesso».
+- «Per chi integra» (developer, CTO, CIO): https://sandbox.fingroove.it/accesso?da=sito-dev&uso=api
+- «Per chi vuole vedere la piattaforma» (business e marketing): https://sandbox.fingroove.it/accesso?da=sito-demo&uso=demo
+- Un solo «Accedi» (https://sandbox.fingroove.it/login) nel menu, sotto le due porte e nel piè di pagina.
+Pubblicazione: sostituisci index.html nel repository FinGroove-site; CNAME e .nojekyll restano come sono.
+Le due porte funzionano dopo il rilascio della sandbox con il pacchetto «3431996-…» (interesse già scelto e arrivo dopo l'accesso).
