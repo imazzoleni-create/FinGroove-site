@@ -62,6 +62,12 @@ describe('FinGroove Developers · accesso su richiesta (ADR-057)', () => {
       const form = await fetch(`${base}/accesso?da=sito`);
       assert.equal(form.status, 200); const fh = await form.text();
       assert.match(fh, /Richiedi l'accesso/); assert.match(fh, /name="source" value="sito"/); assert.match(fh, /fingroove\.png/);
+      // The two doors of the site pre-select the interest and change the opening words.
+      const dev = await (await fetch(`${base}/accesso?da=sito-dev&uso=api`)).text();
+      assert.match(dev, /per chi integra/); assert.match(dev, /value="api" checked/); assert.match(dev, /value="sito-dev"/);
+      const demo = await (await fetch(`${base}/accesso?da=sito-demo&uso=demo`)).text();
+      assert.match(demo, /da provare con mano/); assert.match(demo, /value="demo" checked/); assert.match(demo, /30 minuti/);
+      assert.doesNotMatch(await (await fetch(`${base}/accesso?uso=altro`)).text(), / checked/);
       assert.equal((await post('/accesso', { ...good, reason: 'corto' })).status, 400);
       const ok = await post('/accesso', good); assert.equal(ok.status, 200); assert.match(await ok.text(), /Grazie, Giulia/);
       assert.equal((await fetch(`${base}/sviluppatori`, { redirect: 'manual' })).status, 303, 'portale riservato');
@@ -80,7 +86,12 @@ describe('FinGroove Developers · accesso su richiesta (ADR-057)', () => {
       // The invited person sets the password and reaches the portal and the API reference.
       const inv = new URL(link).pathname;
       assert.equal((await post(inv, { password: PW })).status, 200);
-      const gck = await login('giulia.verdi@azienda.it', PW);
+      const gl = await post('/login', { email: 'giulia.verdi@azienda.it', password: PW });
+      assert.equal(gl.headers.get('location'), '/?entrata=1');
+      const gck = gl.headers.get('set-cookie')!.split(';')[0]!;
+      // Asked for the API: right after signing in, the reference; the «Sandbox» link still opens the environments.
+      assert.equal((await fetch(`${base}/?entrata=1`, { headers: { cookie: gck }, redirect: 'manual' })).headers.get('location'), '/sviluppatori');
+      assert.notEqual((await fetch(`${base}/`, { headers: { cookie: gck }, redirect: 'manual' })).headers.get('location'), '/sviluppatori');
       const home = await (await fetch(`${base}/sviluppatori`, { headers: { cookie: gck } })).text();
       assert.match(home, /Integrare o provare/); assert.match(home, /Developers/);
       const api = await (await fetch(`${base}/sviluppatori/api?q=wallets`, { headers: { cookie: gck } })).text();

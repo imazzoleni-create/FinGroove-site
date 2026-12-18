@@ -19,3 +19,11 @@ Il sito fingroove.it è statico (GitHub Pages). Ivan vuole un'area riservata con
 - Nessuna email automatica: notifiche delle nuove richieste e invio automatico degli inviti sono un passo successivo (Brevo è già configurato per la sandbox).
 - La documentazione è riservata e i riepiloghi delle operazioni restano in inglese come il contratto; una versione italiana è un passo successivo.
 - Da decidere: un ambiente dedicato agli accessi esterni (consigliato «Developers · prova», settore a scelta), la durata degli accessi e la revoca dopo un periodo di inattività.
+
+## Aggiunta del 18/12/2026: un solo account, due porte
+Decisione di Ivan: un solo accesso e un solo account per persona, ma due porte d'ingresso nel sito con messaggi diversi.
+- **«Per chi integra»** (developer, CTO, CIO): `/accesso?da=sito-dev&uso=api`, con «Integrare le API» già scelto e il testo d'apertura sulle API.
+- **«Per chi vuole vedere la piattaforma»** (BDM, marketing): `/accesso?da=sito-demo&uso=demo`, con «Provare la piattaforma» già scelto e la proposta di 30 minuti di presentazione.
+- Un solo «Accedi» nel menu del sito.
+- Dopo l'approvazione l'invito ricorda che cosa la persona aveva chiesto: chi ha chiesto le API (o entrambe) appena entra arriva sul riferimento API (`/sviluppatori`), chi ha chiesto la prova arriva nel suo ambiente. Il link «Sandbox» del portale porta comunque agli ambienti.
+- Con il passaggio a Google Cloud: `developers.fingroove.it` e `sandbox.fingroove.it` sullo stesso servizio e con lo stesso account.

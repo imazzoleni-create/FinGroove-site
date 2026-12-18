@@ -322,7 +322,7 @@ export async function createSandbox(deps: ServerDeps) {
         const r = await auth.login(f.email ?? '', f.password ?? '', req.socket.remoteAddress ?? '');
         if ('error' in r) { send(res, 401, UI.loginPage(r.error)); return; }
         res.setHeader('set-cookie', sessionCookie(r.token));
-        redirect(res, '/'); return;
+        redirect(res, '/?entrata=1'); return;
       }
       send(res, 200, UI.loginPage()); return;
     }
@@ -379,7 +379,7 @@ export async function createSandbox(deps: ServerDeps) {
         console.log(JSON.stringify({ event: 'access-request', interest: saved.interest, source: saved.source }));
         send(res, 200, DP.thanksPage(saved.name)); return;
       }
-      send(res, 200, DP.requestPage({ source: (url.searchParams.get('da') ?? '').slice(0, 40) })); return;
+      send(res, 200, DP.requestPage({ source: (url.searchParams.get('da') ?? '').slice(0, 40), interest: DP.interestFrom(url.searchParams.get('uso')) })); return;
     }
 
     const who = await auth.session(token);
@@ -406,6 +406,8 @@ export async function createSandbox(deps: ServerDeps) {
 
     if (path === '/logout' && method === 'POST') { await auth.logout(token); res.setHeader('set-cookie', 'sb=; Path=/; Max-Age=0'); redirect(res, '/login'); return; }
     if (path === '/') {
+      // Right after signing in, a person who asked for the API lands on the reference (the two doors of the site, ADR-057).
+      if (url.searchParams.get('entrata') === '1' && user.start === 'api' && user.role !== 'admin') { redirect(res, '/sviluppatori'); return; }
       const ts = await app.tenants(user);
       if (ts.length === 1 && user.role !== 'admin') { redirect(res, `/t/${ts[0]!.id}`); return; }
       send(res, 200, UI.tenantsPage(ctx(), ts, (id) => app.runtimes.isBuilding(id))); return;
@@ -435,7 +437,7 @@ export async function createSandbox(deps: ServerDeps) {
             const t = await app.tenant(posted.tenant ?? '');
             if (!t) throw new Error('Scegli un ambiente.');
             const role: Role = posted.role === 'marketing' ? 'marketing' : 'viewer';
-            const tok = await auth.invite(user, { email: r.email, name: r.name, role, tenant: t.id });
+            const tok = await auth.invite(user, { email: r.email, name: r.name, role, tenant: t.id, start: DP.startFor(r.interest) });
             const done = await DP.decide(deps.store, r.id, 'approvata', user, `${t.name} · ${role}`);
             await app.audit(t.id, user.email, 'accesso approvato', `${r.email} · ${role}`);
             send(res, 200, DP.approvedPage(ctx(), done, `${deps.cfg.baseUrl}/invito/${tok}`, t.name), true); return;

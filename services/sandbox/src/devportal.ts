@@ -22,6 +22,11 @@ export const INTEREST_LABEL: Record<Interest, string> = {
 };
 export type RequestStatus = 'in attesa' | 'approvata' | 'rifiutata';
 
+/** The interest pre-selected by the site's two doors (`?uso=api|demo|entrambi`); anything else selects nothing. */
+export const interestFrom = (v: string | null): Interest | undefined => (v === 'api' || v === 'demo' || v === 'entrambi' ? v : undefined);
+/** Where a person lands after signing in, from what they asked for: the API reference or the sandbox. */
+export const startFor = (i: Interest): 'api' | 'demo' => (i === 'demo' ? 'demo' : 'api');
+
 export interface AccessRequest {
   id: string; at: string; name: string; email: string; company: string; jobRole: string;
   interest: Interest; reason: string; source: string; consent: true;
@@ -105,9 +110,13 @@ export interface FormValues { name?: string; email?: string; company?: string; j
 /** Public page: ask for access. */
 export function requestPage(v: FormValues = {}, problems: string[] = []) {
   const opt = (k: Interest) => `<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-weight:400"><input type="radio" name="interest" value="${k}"${v.interest === k ? ' checked' : ''} required style="width:auto;margin-top:3px"> <span>${INTEREST_LABEL[k]}</span></label>`;
+  const hero = v.interest === 'api'
+    ? '<h2>Le API di FinGroove<br><span>per chi integra.</span></h2>\n<p>Documentazione completa, contratto OpenAPI, ambienti di prova con chiavi dedicate: per developer, CTO e CIO che valutano l\'integrazione.</p>'
+    : v.interest === 'demo'
+      ? '<h2>La piattaforma<br><span>da provare con mano.</span></h2>\n<p>Un ambiente con dati di esempio del tuo settore: percorsi, giochi e premi, wallet, simulatore del valore. Con l\'accesso ti proponiamo 30 minuti di presentazione con il nostro team.</p>'
+      : '<h2>API e sandbox<br><span>su richiesta.</span></h2>\n<p>Documentazione completa delle API e una sandbox con dati sintetici, per integrare o per provare la piattaforma prima di partire.</p>';
   return page('Richiedi l\'accesso · FinGroove Developers', `${brandBar('<a class="btn sm" href="/login">Accedi</a>')}
-<div class="login"><div class="login-hero"><h2>API e sandbox<br><span>su richiesta.</span></h2>
-<p>Documentazione completa delle API e una sandbox con dati sintetici, per integrare o per provare la piattaforma prima di partire.</p>
+<div class="login"><div class="login-hero">${hero}
 <p class="small muted">Leggiamo ogni richiesta e rispondiamo entro due giorni lavorativi. Se l'accesso viene approvato, ricevi un link personale per scegliere la password.</p></div>
 <div class="card"><h1 style="font-size:22px">Richiedi l'accesso</h1>
 ${problems.length ? `<div class="flash err">${problems.map((p) => e(p)).join('<br>')}</div>` : ''}
