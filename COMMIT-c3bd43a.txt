@@ -1,0 +1,15 @@
+Piattaforma: console di Cristiano (ADR-059) e wallet su conti comuni (ADR-058)
+
+- Prototipo v6 della console OneGroove Platform e analisi funzionale v0.1 di
+  Cristiano Danne nel repository.
+- ADR-059: sette aree, cinque ruoli, cosa configura il cliente e cosa resta a
+  SDM, l'agente come Analista, misura contro il gruppo di controllo.
+- Mappa dei requisiti RF-01–RF-23 sui servizi, risposta ai 24 commenti di
+  Cristiano, backlog P0–P2.
+- ADR-058: wallet multi-circuito su conti comuni con FinGroove emittente unico
+  (parere di Giulio, richiesta di Lorenzo); specifica di Cristiano mappata su
+  wallet-core (R01–R17).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BBvRzgvrYpoqCM4ZdkgiDY
+

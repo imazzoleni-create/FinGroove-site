@@ -212,4 +212,3 @@ Ogni voce: data e ora, cosa è stato fatto, cosa resta, cosa deve decidere Ivan.
 - Mappa dei 23 requisiti di Cristiano sui servizi esistenti, risposta ai suoi 24 commenti e backlog P0, P1, P2.
 - ADR-058: wallet su conti comuni con FinGroove emittente unico, come da parere di Giulio del 16–17/12 (richiesta di Lorenzo di fissare le regole in un ADR). La specifica di Cristiano è mappata requisito per requisito sul codice (R01–R17).
 - Correzione di linguaggio importante: non «fondi del circuito» ma «copertura attribuita al circuito».
-- ValléePay: backlog verso il lancio del 15/3 con le decisioni dei contratti del 17/12 e della call con Cristiano (`docs/03-specifiche/valleepay/backlog.md`).
