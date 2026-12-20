@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyPass Ski × FinGroove · Ogni sciata conta</title>
+<meta name="description" content="La partnership tra MyPass Ski e FinGroove per i comprensori: il concorso Stagione 4x4 con Suzuki, il wallet in MyPass dal 1° febbraio 2027 e il passo dopo, i circuiti nei comprensori.">
+<meta name="theme-color" content="#050B16">
+<meta property="og:title" content="MyPass Ski × FinGroove · Ogni sciata conta">
+<meta property="og:description" content="Il concorso Stagione 4x4, il wallet in MyPass dal 1° febbraio 2027 e i circuiti nei comprensori.">
+<meta property="og:image" content="https://www.fingroove.it/mypass/img/og-mypass.jpg">
+<meta property="og:url" content="https://www.fingroove.it/mypass/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.fingroove.it/mypass/">
+<link rel="icon" href="img/favicon.png">
+<link rel="preload" href="fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+:root{
+  --bg:#050B16;--bg2:#08142A;--navy:#06315F;--ink:#EAF2FB;--soft:#9DB0C8;--dim:#6F84A3;
+  --fin:#01BFA8;--ice:#4DA8FF;--gold:#FFC857;--mar:#FD6741;
+  --line:rgba(157,176,200,.14);--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.075);
+  --r:22px;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip;background:var(--bg);color:var(--ink);font:400 17px/1.6 Poppins,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px;position:relative}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:8px}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(70% 60% at 50% 40%,#000 30%,transparent 80%);opacity:.22}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+main,header,footer{position:relative;z-index:2}
+
+/* testata */
+header{position:fixed;top:14px;left:0;right:0;z-index:50}
+.nav{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:10px 12px;border:1px solid var(--line);border-radius:18px;background:rgba(5,11,22,.62);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.duo{flex:none;display:flex;align-items:center;gap:10px}
+.fg{background:#fff;border-radius:10px;padding:6px 9px;display:flex}
+.fg img{height:20px;width:81px;max-width:none}
+.duo .x{font:500 13px/1 var(--mono);color:var(--dim)}
+.mpl{height:24px;width:auto;max-width:none}
+.links{flex:none;display:flex;gap:18px;font-size:14px;color:var(--soft);margin-left:10px}
+.links a:hover{color:var(--ink)}
+.prog{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--fin),var(--ice),var(--gold));transition:width .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 22px;border-radius:14px;font-weight:600;font-size:16px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0;font-family:inherit;white-space:nowrap}
+.btn.p{background:linear-gradient(135deg,var(--fin),#00A0C8);color:#02121A;box-shadow:0 10px 30px -10px rgba(1,191,168,.7)}
+.btn.p:hover{transform:translateY(-2px)}
+.btn.g{background:var(--glass);border:1px solid var(--line);color:var(--ink)}
+.btn.g:hover{background:var(--glass2)}
+.nav .btn{margin-left:auto;min-height:40px;padding:9px 16px;font-size:14px;flex:none}
+
+/* copertina */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero picture,.hero .ph{position:absolute;inset:0}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:80% 60%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,11,22,.96) 0%,rgba(5,11,22,.86) 30%,rgba(5,11,22,.5) 46%,rgba(5,11,22,.12) 62%,rgba(5,11,22,0) 76%),linear-gradient(180deg,rgba(5,11,22,.55) 0%,transparent 22%,transparent 62%,#050B16 100%)}
+.hero .wrap{z-index:2;width:100%;padding-bottom:64px;padding-top:150px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--soft);padding:9px 13px;border:1px solid var(--line);border-radius:99px;background:rgba(5,11,22,.5);backdrop-filter:blur(8px)}
+.live{width:7px;height:7px;border-radius:50%;background:var(--fin);animation:ping 2s infinite;flex:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(1,191,168,.6)}70%{box-shadow:0 0 0 9px rgba(1,191,168,0)}100%{box-shadow:0 0 0 0 rgba(1,191,168,0)}}
+h1{font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:600;margin:24px 0 20px;max-width:760px}
+.grad{background:linear-gradient(100deg,#9ED3FF 0%,var(--ice) 40%,var(--fin) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:#C4D2E4;max-width:600px}
+.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.chips{position:absolute;right:32px;top:170px;display:grid;gap:12px;z-index:3}
+.chip{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;font-size:14px;white-space:nowrap;background:rgba(8,20,42,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px -20px rgba(0,0,0,.85);animation:floaty 6s ease-in-out infinite}
+.chip:nth-child(2){animation-delay:-2s;margin-left:40px}.chip:nth-child(3){animation-delay:-4s}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+.chip small{display:block;font:500 10px/1.25 var(--mono);letter-spacing:.1em;color:var(--soft)}
+.chip b{font-weight:600}
+.chip .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
+.chip .ic svg{width:17px;height:17px}
+.stats{display:grid;grid-template-columns:repeat(3,auto);gap:40px;margin-top:44px;justify-content:start}
+.stat b{display:block;font:600 34px/1 Poppins;letter-spacing:-.02em}
+.stat span{display:block;font:500 11px/1.45 var(--mono);letter-spacing:.12em;color:var(--soft)}
+.illus{position:absolute;right:32px;bottom:20px;font:500 10.5px/1 var(--mono);letter-spacing:.1em;color:rgba(234,242,251,.55);z-index:3}
+
+/* sezioni */
+section{padding:110px 0}
+.kicker{font:500 12px/1 var(--mono);letter-spacing:.18em;color:var(--ice);display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";width:26px;height:1px;background:currentColor}
+h2{font-size:clamp(30px,3.5vw,48px);line-height:1.1;letter-spacing:-.03em;font-weight:600;margin:18px 0 16px;max-width:980px;text-wrap:balance}
+h2 em{font-style:normal;color:var(--soft)}
+.sub{color:var(--soft);max-width:680px;font-size:18px}
+.glass{border:1px solid var(--line);border-radius:var(--r);background:var(--glass)}
+
+/* 01 partnership */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.pc{padding:28px;display:flex;flex-direction:column;gap:12px}
+.pc .who{display:flex;align-items:center;gap:12px;min-height:44px}
+.pc .logo{background:#fff;border-radius:12px;padding:8px 12px;display:flex;align-items:center}
+.pc .logo img{height:24px;width:auto}
+.pc .word{font-weight:700;font-size:20px;letter-spacing:-.01em}
+.pc .word span{font-weight:400}
+.pc .tag{font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--c)}
+.pc b{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.pc p{color:var(--soft);font-size:16px}
+.inits{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:18px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.inits div{padding:20px 22px;border-left:1px solid var(--line);background:rgba(255,255,255,.02)}
+.inits div:first-child{border-left:0}
+.inits small{display:block;font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--dim);margin-bottom:8px}
+.inits b{font-weight:500;font-size:16px}
+.inits .on small{color:var(--fin)}
+
+/* 02 concorso */
+.contest{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;margin-top:48px}
+.shot{position:relative;border-radius:var(--r);overflow:hidden;min-height:620px;border:1px solid var(--line)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.shot:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,11,22,.92) 100%)}
+.prize{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;padding:20px 22px;border-radius:18px;background:rgba(8,20,42,.78);border:1px solid rgba(255,200,87,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.prize small{display:block;font:500 11px/1 var(--mono);letter-spacing:.16em;color:var(--gold);margin-bottom:8px}
+.prize b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.prize span{display:block;margin-top:6px;color:var(--soft);font-size:15px}
+.shot .illus{right:20px;top:18px;bottom:auto}
+.shot img.s4x4{inset:auto;left:22px;top:20px;z-index:2;width:150px;height:auto;object-fit:contain}
+.cright{display:flex;flex-direction:column;gap:18px}
+.phase{padding:28px}
+.phase .ph-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.badge{font:500 11px/1 var(--mono);letter-spacing:.14em;padding:7px 10px;border-radius:8px;display:inline-flex;align-items:center;gap:8px}
+.badge.on{background:rgba(1,191,168,.12);color:var(--fin);border:1px solid rgba(1,191,168,.35)}
+.badge.f2b{background:rgba(77,168,255,.1);color:var(--ice);border:1px dashed rgba(77,168,255,.5)}
+.phase h3{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:14px 0 4px}
+.phase .dates{font:500 13px/1.4 var(--mono);letter-spacing:.06em;color:var(--soft)}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.steps:before{content:"";position:absolute;left:22px;right:22px;top:22px;height:1px;background:rgba(157,176,200,.25)}
+.st{position:relative}
+.st .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:var(--bg2);border:1.5px solid rgba(1,191,168,.6);color:var(--fin);position:relative;z-index:1}
+.st b{display:block;font-weight:600;font-size:16.5px;margin-top:14px}
+.st span{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.phase.f2{border-style:dashed;border-color:rgba(77,168,255,.35);background:linear-gradient(180deg,rgba(77,168,255,.06),transparent)}
+.phase.f2 p{color:var(--soft);font-size:16px;margin-top:8px}
+.legal{font-size:13.5px;line-height:1.55;color:var(--dim);margin-top:18px;max-width:1100px}
+.legal a{color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+
+/* 03 wallet */
+.wallet{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:40px}
+.phones{position:relative;height:640px}
+.phone{position:absolute;width:280px;aspect-ratio:390/844;border-radius:44px;padding:10px;background:linear-gradient(160deg,#1c2840,#0a1222);border:1px solid rgba(255,255,255,.14);box-shadow:0 50px 90px -40px rgba(0,0,0,.95),0 0 90px -40px rgba(77,168,255,.5)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:35px;overflow:hidden;background:linear-gradient(180deg,#1b1466 0%,#25307a 40%,#2b6b8a 100%);color:#fff;font-size:12px}
+.notch{position:absolute;top:12px;left:50%;width:78px;height:22px;margin-left:-39px;border-radius:20px;background:#000;z-index:3}
+.ph1{left:0;top:60px;transform:rotate(-5deg);opacity:.92}
+.ph2{left:200px;top:0;z-index:2;animation:floaty 7s ease-in-out infinite}
+.scr .top{padding:46px 16px 8px;text-align:center;font-weight:700;font-size:16px;letter-spacing:-.01em}
+.scr .top span{font-weight:400}
+.scr .pad{padding:8px 14px;display:grid;gap:10px}
+.wcard{border-radius:16px;padding:14px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.25)}
+.wcard small{display:block;font:500 9px/1.2 var(--mono);letter-spacing:.12em;opacity:.8}
+.wcard .amt{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:6px 0 2px}
+.wcard .sub2{font-size:10.5px;opacity:.75}
+.wrow{display:flex;gap:8px}
+.wbtn{flex:1;text-align:center;padding:9px 6px;border-radius:11px;font-weight:600;font-size:11.5px;background:#8ADFFF;color:#0B1630}
+.wbtn.o{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.mcard{border-radius:14px;padding:11px 12px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;gap:10px}
+.mcard .dot{width:28px;height:20px;border-radius:5px;background:rgba(255,255,255,.35)}
+.mcard .dot.w{background:#8ADFFF}
+.mcard b{display:block;font-size:12px}.mcard em{font-style:normal;font-size:10px;opacity:.75}
+.mcard .ck{margin-left:auto;width:18px;height:18px;border-radius:50%;border:2px solid #8ADFFF;display:grid;place-items:center}
+.mcard .ck i{width:8px;height:8px;border-radius:50%;background:#8ADFFF}
+.tx{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.12);font-size:11px}
+.tx b{font-weight:600}.tx>b{white-space:nowrap;margin-left:8px}.tx em{font-style:normal;opacity:.7;font-size:10px;display:block}
+.paid{margin:8px 14px 0;border-radius:14px;padding:12px;background:rgba(1,191,168,.22);border:1px solid rgba(1,191,168,.55);display:flex;align-items:center;gap:10px}
+.paid .ok{width:28px;height:28px;border-radius:50%;background:var(--fin);display:grid;place-items:center;color:#02121A;flex:none}
+.paid .ok svg{width:16px;height:16px;stroke-width:2.4}
+.paid b{display:block;font-size:12.5px}.paid em{font-style:normal;font:500 9.5px/1.3 var(--mono);letter-spacing:.08em;opacity:.85}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:52px;background:#1d2538;display:flex;justify-content:space-around;align-items:center;font-size:9px;color:rgba(255,255,255,.6)}
+.tabbar span.on{color:#5AA9FF}
+.wsteps{display:grid;gap:12px;margin-top:28px}
+.ws{display:flex;gap:16px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--glass)}
+.ws .n{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:600;border:1.5px solid rgba(77,168,255,.6);color:var(--ice)}
+.ws b{display:block;font-weight:600;font-size:17px}.ws span{color:var(--soft);font-size:15.5px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.why div{padding:22px}
+.why .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(77,168,255,.1);color:var(--ice);margin-bottom:14px}
+.why b{display:block;font-weight:600;font-size:17px;margin-bottom:4px}
+.why span{color:var(--soft);font-size:15.5px}
+.note{font-size:13.5px;color:var(--dim);margin-top:14px}
+
+/* 04 comprensori */
+.bento{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:auto auto;gap:18px;margin-top:48px}
+.bx{padding:28px;position:relative;overflow:hidden}
+.bx .tag{font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--c,var(--fin))}
+.bx .big{font:600 56px/1 Poppins;letter-spacing:-.03em;margin:14px 0 6px}
+.bx b{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em;margin-top:12px}
+.bx p{color:var(--soft);font-size:16px;margin-top:6px}
+.bx.wide{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(70% 70% at 100% 0%,rgba(1,191,168,.14),transparent 70%),var(--glass)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:22px}
+.bars i{flex:1;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--fin),rgba(1,191,168,.25));transform-origin:bottom;animation:grow 1.2s ease-out both}
+@keyframes grow{from{transform:scaleY(.1)}}
+.bars i:nth-child(1){height:30%}.bars i:nth-child(2){height:45%;animation-delay:.1s}.bars i:nth-child(3){height:52%;animation-delay:.2s}.bars i:nth-child(4){height:68%;animation-delay:.3s}.bars i:nth-child(5){height:80%;animation-delay:.4s}.bars i:nth-child(6){height:100%;animation-delay:.5s;background:linear-gradient(180deg,var(--gold),rgba(255,200,87,.25))}
+.bx .cap{font:500 10.5px/1.4 var(--mono);letter-spacing:.1em;color:var(--dim);margin-top:10px}
+
+/* 05 il passo dopo */
+.next{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:48px}
+.circ{position:relative;min-height:520px;padding:28px;overflow:hidden}
+.circ svg.map{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;background:rgba(8,20,42,.85);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+.node i{width:8px;height:8px;border-radius:50%;background:var(--ice)}
+.node.core{padding:14px 18px;border-color:rgba(1,191,168,.55);background:rgba(1,191,168,.12);font-weight:600}
+.node.core i{background:var(--fin)}
+.circ .tag{position:relative;z-index:2;font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--fin)}
+.road{padding:28px;display:flex;flex-direction:column;gap:18px}
+.road h3{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.road p{color:var(--soft);font-size:16.5px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{font-size:14px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#D4E0EE}
+.vstep{display:grid;gap:0;margin-top:4px}
+.vs{position:relative;display:flex;gap:16px;padding:0 0 22px}
+.vs:before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:1px;background:rgba(157,176,200,.25)}
+.vs:last-child:before{display:none}.vs:last-child{padding-bottom:0}
+.vs .n{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:600;background:var(--bg2);border:1.5px solid rgba(157,176,200,.35);color:var(--soft)}
+.vs.on .n{background:var(--fin);border-color:var(--fin);color:#02121A}
+.vs b{display:block;font-weight:600;font-size:16.5px;padding-top:8px}.vs span{color:var(--soft);font-size:15px}
+
+/* 06 calendario */
+.cal{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:56px}
+.cal:before{content:"";position:absolute;left:10px;right:10px;top:9px;height:2px;background:rgba(157,176,200,.18);border-radius:2px}
+.cal .fill{position:absolute;left:10px;top:9px;height:2px;width:calc((100% - 20px) * .06);background:linear-gradient(90deg,var(--fin),var(--ice));border-radius:2px}
+.cs{position:relative;padding-top:36px}
+.cs .d{position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid rgba(157,176,200,.45)}
+.cs.on .d{background:var(--fin);border-color:var(--fin);animation:ping 2s infinite}
+.cs.plan .d{border-style:dashed;border-color:var(--ice)}
+.cs.gold .d{border-color:var(--gold)}
+.cs small{display:block;font:500 11px/1.3 var(--mono);letter-spacing:.12em;color:var(--soft)}
+.cs.on small{color:var(--fin)}
+.cs b{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em;margin-top:6px}
+.cs span{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+
+/* contatti */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:52px;border-radius:30px;border:1px solid var(--line);background:radial-gradient(60% 80% at 0% 0%,rgba(77,168,255,.14),transparent 70%),radial-gradient(50% 60% at 100% 100%,rgba(1,191,168,.10),transparent 70%),rgba(255,255,255,.025)}
+.cards{display:grid;gap:12px;margin-top:26px}
+.ci{display:flex;gap:14px;align-items:center;padding:15px 18px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.ci .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(77,168,255,.12);color:var(--ice);flex:none}
+.ci small{display:block;font:500 10px var(--mono);letter-spacing:.14em;color:var(--soft)}.ci b{font-weight:500;font-size:16px}
+.ci:hover{background:var(--glass2)}
+form{display:grid;gap:14px;padding:26px;border-radius:22px;border:1px solid var(--line);background:rgba(5,11,22,.55)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:7px;font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--soft);text-transform:uppercase}
+input,select,textarea{font:400 16px/1.4 Poppins,system-ui,sans-serif;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:48px;width:100%;text-transform:none;letter-spacing:0}
+textarea{min-height:92px;resize:vertical}
+select option{background:#08142A}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ice);box-shadow:0 0 0 3px rgba(77,168,255,.2)}
+.fnote{font-size:15px;color:var(--dim)}
+.sent{display:none;font-size:15.5px;color:var(--fin)}
+
+footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.eco{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--soft);text-transform:uppercase}
+.eco span{display:flex;align-items:center;gap:7px}.eco i{width:8px;height:8px;border-radius:2px}.eco b{color:var(--dim);font-weight:500}.eco .og{color:var(--ink);font-weight:600}
+.flinks{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:16px}.flinks a{color:var(--soft)}.flinks a:hover{color:var(--ink)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}
+
+@media (max-width:1180px){.links{display:none}.chips{display:none}}
+@media (max-width:1000px){
+  .trio,.contest,.wallet,.next,.contact{grid-template-columns:1fr}.inits{grid-template-columns:1fr 1fr}.inits div:nth-child(3){border-left:0}.inits div:nth-child(n+3){border-top:1px solid var(--line)}
+  .why{grid-template-columns:1fr 1fr}.bento{grid-template-columns:1fr 1fr}.bx.wide{grid-column:span 2;grid-row:auto}
+  .cal{grid-template-columns:1fr;gap:0;padding-left:34px}.cal:before{left:9px;right:auto;top:0;bottom:0;width:2px;height:auto}.cal .fill{display:none}
+  .cs{padding:0 0 26px}.cs .d{left:-34px;top:2px}
+  .phones{max-width:520px;margin:0 auto;width:100%}.shot{min-height:520px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}section{padding:80px 0}
+  .nav .btn{display:none}.mpl{height:20px}.fg img{height:18px;width:73px}
+  .hero{min-height:0}.hero .wrap{padding-top:120px;padding-bottom:40px}
+  .hero:after{background:linear-gradient(180deg,rgba(5,11,22,.6) 0%,rgba(5,11,22,.35) 30%,rgba(5,11,22,.85) 62%,#050B16 100%)}
+  .hero .ph img{object-position:58% 40%}
+  h1{font-size:38px;margin-top:20px}.lead{font-size:17px}
+  .stats{grid-template-columns:repeat(3,1fr);gap:14px}.stat b{font-size:24px}.stat span{font-size:9.5px}
+  .illus{right:18px;bottom:10px}
+  .steps{grid-template-columns:1fr;gap:16px}.steps:before{left:21px;right:auto;top:22px;bottom:22px;width:1px;height:auto}
+  .st{display:grid;grid-template-columns:44px 1fr;column-gap:14px}.st .n{grid-row:span 2}.st b{margin-top:0;padding-top:2px}
+  .why,.inits{grid-template-columns:1fr}.inits div{border-left:0!important;border-top:1px solid var(--line)}.inits div:first-child{border-top:0}
+  .bento{grid-template-columns:1fr}.bx.wide{grid-column:auto}
+  .phones{width:490px;max-width:none;height:640px;zoom:.71;margin:0 auto}
+  .circ{min-height:440px}.node{font-size:12.5px;padding:7px 10px}
+  .contact{padding:22px}form{padding:18px}.fr{grid-template-columns:1fr}
+  .phase{padding:22px}.shot{min-height:440px}
+  .eyebrow{font-size:10px;letter-spacing:.07em;padding:8px 11px;gap:8px}
+  .stat span{font-size:9px;letter-spacing:.06em}
+  .shot img.s4x4{width:108px;left:18px;top:18px}.shot .illus{font-size:8.5px;letter-spacing:.06em;right:16px;top:22px}
+  .ph1{left:6px}
+  .node.core{white-space:normal;text-align:center;max-width:118px;line-height:1.25;padding:10px 12px}
+  .node.l{left:17%!important}.node.r{left:83%!important}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#snow{display:none}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div><canvas id="snow" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14" r="1.2"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M10 17h4M12 14v3M8 21h8"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18M12 3l9 5H3z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+</defs></svg>
+
+<header><div class="wrap"><nav class="nav" aria-label="Principale">
+  <div class="duo"><a class="fg" href="https://www.fingroove.it" rel="noopener" aria-label="FinGroove, vai a fingroove.it"><img src="img/fingroove.png" alt="FinGroove"></a><span class="x">×</span><img class="mpl" src="img/mypass-negativo.png" alt="MyPass Ski"></div>
+  <div class="links"><a href="#partnership">La partnership</a><a href="#concorso">Il concorso</a><a href="#wallet">Il wallet</a><a href="#comprensori">Comprensori</a><a href="#circuito">Il passo dopo</a><a href="#calendario">Calendario</a></div>
+  <a class="btn p" href="#contatti">Parliamone</a>
+  <i class="prog" id="prog"></i>
+</nav></div></header>
+
+<main>
+<section class="hero" aria-labelledby="h-hero" style="padding:0">
+  <div class="ph"><picture><source media="(max-width:640px)" srcset="img/hero-tramonto-m.webp"><img src="img/hero-tramonto.webp" alt="Una Suzuki Swift bianca sulla neve al tramonto, con gli sci appoggiati e la seggiovia sullo sfondo"></picture></div>
+  <div class="chips" aria-hidden="true">
+    <div class="chip"><span class="ic" style="background:rgba(1,191,168,.16);color:var(--fin)"><svg class="i"><use href="#i-trophy"/></svg></span><div><small>LIVE · STAGIONE 4x4</small><b>Ogni skipass, una possibilità</b></div></div>
+    <div class="chip"><span class="ic" style="background:rgba(77,168,255,.16);color:var(--ice)"><svg class="i"><use href="#i-wallet"/></svg></span><div><small>DAL 1° FEBBRAIO 2027</small><b>Wallet in MyPass</b></div></div>
+    <div class="chip"><span class="ic" style="background:rgba(1,191,168,.16);color:var(--fin)"><svg class="i"><use href="#i-check"/></svg></span><div><small>SKIPASS · PAGATO</small><b>Dall'app, con il saldo</b></div></div>
+  </div>
+  <div class="wrap">
+    <span class="eyebrow rv"><span class="live"></span>MYPASS SKI × FINGROOVE · PER I COMPRENSORI</span>
+    <h1 id="h-hero" class="rv d1">Ogni sciata conta.<br><span class="grad">E ora si paga dall'app.</span></h1>
+    <p class="lead rv d2">Con MyPass Ski portiamo agli sciatori il concorso Stagione 4x4 con Suzuki e, dal 1° febbraio 2027, il wallet nell'app. Il passo dopo è un circuito in ogni comprensorio.</p>
+    <div class="cta rv d2"><a class="btn p" href="#contatti">Porta il circuito nel tuo comprensorio</a><a class="btn g" href="#concorso">Il concorso</a></div>
+    <div class="stats rv d2">
+      <div class="stat"><b>140.000</b><span>ISCRITTI A MYPASS SKI</span></div>
+      <div class="stat"><b>25</b><span>COMPRENSORI CONVENZIONATI</span></div>
+      <div class="stat"><b>3</b><span>STAGIONI DI PARTNERSHIP</span></div>
+    </div>
+  </div>
+  <span class="illus">IMMAGINI A SCOPO ILLUSTRATIVO</span>
+</section>
+
+<section id="partnership" aria-labelledby="h-par"><div class="wrap">
+  <div class="kicker rv">01 · LA PARTNERSHIP</div>
+  <h2 id="h-par" class="rv">Un'app che gli sciatori usano già,<br><em>e un modo nuovo di pagare in pista.</em></h2>
+  <div class="trio">
+    <div class="pc glass rv" style="--c:var(--ice)"><div class="who"><img src="img/mypass-negativo.png" alt="MyPass Ski" style="height:34px;width:auto"></div><span class="tag">L'APP DEGLI SCIATORI</span><b>Si scia, si paga dopo.</b><p>Con la MyPass Ski Card si entra agli impianti dei comprensori convenzionati senza comprare prima lo skipass: lo si paga dopo averlo usato.</p></div>
+    <div class="pc glass rv d1" style="--c:var(--fin)"><div class="who"><span class="logo"><img src="img/fingroove.png" alt="FinGroove"></span></div><span class="tag">IL WALLET E I CIRCUITI</span><b>Il saldo per pagare dall'app.</b><p>FinGroove emette il wallet in MyPass con un istituto partner e porta l'esperienza dei circuiti chiusi, comprensorio per comprensorio.</p></div>
+    <div class="pc glass rv d2" style="--c:var(--gold)"><div class="who"><span class="logo"><img src="img/suzuki-orizzontale.png" alt="Suzuki" style="height:22px"></span></div><span class="tag">PARTNER DEL CONCORSO</span><b>Una Swift in palio.</b><p>Suzuki Italia è il partner di Stagione 4x4: in palio una Swift 1.2 Hybrid Top 4WD AllGrip.</p></div>
+  </div>
+  <div class="inits rv">
+    <div class="on"><small>01 · DAL 1/2/2027</small><b>Il wallet in MyPass</b></div>
+    <div class="on"><small>02 · IN CORSO</small><b>Il concorso Stagione 4x4</b></div>
+    <div><small>03</small><b>MyPass per i dipendenti delle grandi aziende</b></div>
+    <div><small>04</small><b>La promozione incrociata con ValléePay</b></div>
+  </div>
+  <p class="note rv">Quattro iniziative in tre stagioni, fino al 31 ottobre 2029. Il concorso è promosso da MyPass S.r.l. e gestito da SDM, del gruppo OneGroove.</p>
+</div></section>
+
+<section id="concorso" style="padding-top:30px" aria-labelledby="h-con"><div class="wrap">
+  <div class="kicker rv" style="color:var(--gold)">02 · IL CONCORSO</div>
+  <h2 id="h-con" class="rv">Stagione 4x4: ogni skipass<br><em>è una possibilità per la Swift.</em></h2>
+  <div class="contest">
+    <div class="shot rv"><img src="img/swift-sole.webp" alt="Una Suzuki Swift bianca su una strada di montagna innevata, con le piste sullo sfondo" loading="lazy"><span class="illus">IMMAGINI A SCOPO ILLUSTRATIVO</span>
+      <img class="s4x4" src="img/stagione4x4-bianco.png" alt="Stagione 4x4"><div class="prize"><small>IN PALIO</small><b>Suzuki Swift 1.2 Hybrid Top 4WD AllGrip</b><span>Estrazione entro l'8 marzo 2027 tra tutti i partecipanti al concorso «Stagione 4x4».</span></div></div>
+    <div class="cright">
+      <div class="phase glass rv d1">
+        <div class="ph-h"><span class="badge on"><span class="live" style="width:6px;height:6px"></span>FASE 1 · IN CORSO</span><span class="dates">DAL 18/12/2026 AL 28/02/2027</span></div>
+        <h3>Si paga lo skipass con l'app, si partecipa.</h3>
+        <div class="steps">
+          <div class="st"><span class="n">1</span><b>Apri l'app MyPass Ski</b><span>Se non l'hai ancora fatto, scaricala e registrati.</span></div>
+          <div class="st"><span class="n">2</span><b>Aderisci al concorso</b><span>Tocca il banner «Stagione 4x4» in home e accetta il regolamento.</span></div>
+          <div class="st"><span class="n">3</span><b>Ogni skipass vale una possibilità</b><span>Il plurigiornaliero ne vale una per ogni giorno. Valgono gli skipass pagati dopo l'adesione.</span></div>
+        </div>
+      </div>
+      <div class="phase glass rv d1"><p style="color:var(--soft);font-size:16px">Le possibilità maturate dagli sciatori collegati all'account, anche minorenni, vanno al titolare maggiorenne. Partecipare non costa nulla in più rispetto al normale prezzo dei servizi MyPass e dello skipass.</p></div>
+      <div class="phase glass f2 rv d2">
+        <div class="ph-h"><span class="badge f2b">FASE 2 · PREVISTA CON IL WALLET</span></div>
+        <h3>Il prossimo passo: chi paga con il wallet.</h3>
+        <p>Con l'arrivo del wallet in MyPass è prevista una seconda fase del concorso, dedicata a chi paga gli skipass con il wallet. La racconteremo nel dettaglio appena sarà depositato il suo regolamento.</p>
+      </div>
+    </div>
+  </div>
+  <p class="legal rv">Concorso a premi «Stagione 4x4» valido dal 18/12/2026 al 28/02/2027, previa adesione al concorso nell'app MyPass Ski. Valgono gli skipass pagati con l'app dopo l'adesione. Estrazione entro l'08/03/2027. Montepremi 20.450,82 € IVA esclusa. Regolamento completo, con elenco degli impianti sciistici convenzionati ed elenco delle tipologie di skipass promozionate, nell'app e su <a href="https://mypass.ski/concorso-stagione-4x4/regolamento/" rel="noopener">mypass.ski</a>. Promotore MyPass S.r.l. Immagini a scopo illustrativo.</p>
+</div></section>
+
+<section id="wallet" style="padding-top:30px" aria-labelledby="h-wal"><div class="wrap">
+  <div class="kicker rv">03 · IL WALLET IN MYPASS</div>
+  <h2 id="h-wal" class="rv">Dal 1° febbraio 2027,<br><em>un saldo per pagare gli skipass dall'app.</em></h2>
+  <div class="wallet">
+    <div class="phones rv" aria-label="Schermate illustrative del wallet nell'app MyPass Ski">
+      <div class="phone ph1"><div class="scr">
+        <div class="top"><img src="img/mypass-negativo.png" alt="" style="height:18px;width:auto;margin:0 auto"></div>
+        <div class="pad">
+          <div class="mcard"><span class="dot"></span><div><b>Carta</b><em>Come oggi</em></div></div>
+          <div class="mcard"><span class="dot w"></span><div><b>Wallet MyPass</b><em>Paga con il saldo</em></div><span class="ck"><i></i></span></div>
+          <div style="padding:6px 2px 0;font-weight:600;font-size:12.5px">Ricarica</div>
+          <div class="mcard" style="display:block"><b>Bonifico istantaneo</b><em>Il saldo sale appena arriva</em></div>
+          <div class="mcard" style="display:block"><b>Bonifico</b><em>Con la causale del tuo wallet</em></div>
+        </div>
+        <div class="tabbar"><span>Sciatori</span><span class="on">Pagamenti</span><span>Menu</span><span>Stagionali</span><span>Impostazioni</span></div>
+      </div></div>
+      <div class="phone ph2"><span class="notch"></span><div class="scr">
+        <div class="top"><img src="img/mypass-negativo.png" alt="" style="height:18px;width:auto;margin:0 auto"></div>
+        <div class="pad">
+          <div class="wcard"><small>WALLET MYPASS · SALDO</small><div class="amt">120,00 €</div><div class="sub2">Esempio, non è un dato reale</div></div>
+          <div class="wrow"><span class="wbtn">Ricarica</span><span class="wbtn o">Movimenti</span></div>
+          <div class="tx"><div><b>Skipass giornaliero</b><em>Comprensorio convenzionato</em></div><b>− 48,00 €</b></div>
+          <div class="tx"><div><b>Ricarica</b><em>Bonifico istantaneo</em></div><b>+ 150,00 €</b></div>
+        </div>
+        <div class="paid"><span class="ok"><svg class="i"><use href="#i-check"/></svg></span><div><b>Skipass pagato con il wallet</b><em>PAGATO</em></div></div>
+        <div class="tabbar"><span>Sciatori</span><span class="on">Pagamenti</span><span>Menu</span><span>Stagionali</span><span>Impostazioni</span></div>
+      </div></div>
+    </div>
+    <div>
+      <p class="sub rv">Una modalità di pagamento in più nell'app, accanto a quelle che ci sono già, con il marchio e la grafica di MyPass.</p>
+      <div class="wsteps">
+        <div class="ws rv"><span class="n">1</span><div><b>Si attiva nell'app</b><span>Pochi passi dentro MyPass Ski, senza scaricare altro.</span></div></div>
+        <div class="ws rv d1"><span class="n">2</span><div><b>Si ricarica con un bonifico</b><span>Anche istantaneo. L'addebito diretto arriverà in seguito.</span></div></div>
+        <div class="ws rv d2"><span class="n">3</span><div><b>Si pagano gli skipass</b><span>Come oggi, dall'app: il saldo scende, la ricevuta resta nei movimenti.</span></div></div>
+      </div>
+      <p class="note rv">Schermate a scopo illustrativo: il disegno definitivo è di MyPass.</p>
+    </div>
+  </div>
+  <div class="why">
+    <div class="glass rv"><div class="ic"><svg class="i"><use href="#i-eye"/></svg></div><b>Il saldo sempre sotto gli occhi</b><span>Lo sciatore vede quanto ha e quanto ha speso, giornata per giornata.</span></div>
+    <div class="glass rv d1"><div class="ic"><svg class="i"><use href="#i-layers"/></svg></div><b>Una scelta in più</b><span>Il wallet si aggiunge alla carta, non la sostituisce.</span></div>
+    <div class="glass rv d2"><div class="ic"><svg class="i"><use href="#i-wallet"/></svg></div><b>Un saldo da spendere</b><span>Non dà interessi né rendimento: serve a pagare in pista.</span></div>
+    <div class="glass rv d2"><div class="ic"><svg class="i"><use href="#i-bank"/></svg></div><b>Emesso da FinGroove</b><span>Uno strumento a spendibilità limitata, con un istituto partner.</span></div>
+  </div>
+</div></section>
+
+<section id="comprensori" style="padding-top:30px" aria-labelledby="h-com"><div class="wrap">
+  <div class="kicker rv" style="color:var(--fin)">04 · PER I COMPRENSORI</div>
+  <h2 id="h-com" class="rv">Più sciatori, più giornate,<br><em>e l'incasso il giorno dopo.</em></h2>
+  <div class="bento">
+    <div class="bx glass wide rv"><div><span class="tag">PIÙ CLIENTI</span><div class="big">140.000</div><b>Iscritti a MyPass Ski</b><p>Il concorso parla a chi è già nell'app, a chi non scia da qualche stagione e a chi la scopre ora. Ogni skipass pagato con l'app conta.</p></div>
+      <div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="cap">ILLUSTRAZIONE · OGNI SKIPASS UNA POSSIBILITÀ IN PIÙ</p></div></div>
+    <div class="bx glass rv d1" style="--c:var(--ice)"><span class="tag">PIÙ GIORNATE</span><b>Ogni sciata conta davvero</b><p>Il plurigiornaliero vale una possibilità per ogni giorno: un motivo in più per tornare in pista.</p></div>
+    <div class="bx glass rv d2" style="--c:var(--gold)"><span class="tag">INCASSO</span><b>Il giorno lavorativo successivo</b><p>Gli skipass pagati con il wallet arrivano al comprensorio il giorno lavorativo dopo.</p></div>
+    <div class="bx glass rv d1" style="--c:var(--fin)"><span class="tag">25 COMPRENSORI</span><b>Una rete che cresce</b><p>Lombardia, Piemonte, Trentino e Valle d'Aosta, nell'elenco del regolamento.</p></div>
+    <div class="bx glass rv d2" style="--c:var(--soft)"><span class="tag">NUMERI, NON NOMI</span><b>Report aggregati</b><p>Al comprensorio arrivano partecipazioni e giornate in forma aggregata, mai dati personali degli sciatori.</p></div>
+  </div>
+</div></section>
+
+<section id="circuito" style="padding-top:30px" aria-labelledby="h-cir"><div class="wrap">
+  <div class="kicker rv">05 · IL PASSO DOPO</div>
+  <h2 id="h-cir" class="rv">Una valle, un wallet.<br><em>Il valore resta nel comprensorio.</em></h2>
+  <p class="sub rv">Il wallet in MyPass del 1° febbraio è il primo passo. Da lì si progettano i circuiti, comprensorio per comprensorio: impianti, rifugi, scuole e noleggi nello stesso circuito.</p>
+  <div class="next">
+    <div class="circ glass rv" aria-label="Schema del circuito: il wallet del comprensorio al centro, collegato a impianti, rifugi, scuole sci e noleggi">
+      <svg class="map" viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="rgba(157,176,200,.25)" stroke-width="1"><circle cx="300" cy="270" r="170"/><circle cx="300" cy="270" r="110"/></g>
+        <g stroke="rgba(77,168,255,.45)" stroke-width="1.2" stroke-dasharray="4 6"><line x1="300" y1="270" x2="300" y2="100"/><line x1="300" y1="270" x2="470" y2="270"/><line x1="300" y1="270" x2="300" y2="440"/><line x1="300" y1="270" x2="130" y2="270"/></g>
+        <circle r="4" fill="#01BFA8"><animateMotion dur="9s" repeatCount="indefinite" path="M300 100 A170 170 0 1 1 299.9 100"/></circle>
+        <circle r="3.5" fill="#4DA8FF"><animateMotion dur="6s" repeatCount="indefinite" path="M300 160 A110 110 0 1 0 300.1 160"/></circle>
+      </svg>
+      <span class="tag">IL CIRCUITO DEL COMPRENSORIO</span>
+      <span class="node core" style="left:50%;top:52%"><i></i>Wallet del comprensorio</span>
+      <span class="node" style="left:50%;top:19%"><i></i>Impianti</span>
+      <span class="node r" style="left:78%;top:52%"><i></i>Rifugi</span>
+      <span class="node" style="left:50%;top:85%"><i></i>Scuole sci</span>
+      <span class="node l" style="left:22%;top:52%"><i></i>Noleggi</span>
+    </div>
+    <div class="road glass rv d1">
+      <h3>Si paga con il QR, i punti valgono tutta la stagione.</h3>
+      <p>Lo stesso saldo paga l'impianto, il pranzo in rifugio, la lezione e il noleggio. Ogni spesa nel circuito accumula punti, e i premi si spendono di nuovo lì.</p>
+      <div class="pills"><span>QR in cassa</span><span>Punti su tutta la stagione</span><span>Ospiti e residenti</span><span>Premi degli esercenti</span></div>
+      <div class="vstep">
+        <div class="vs on"><span class="n">1</span><div><b>Il wallet in MyPass</b><span>Dal 1° febbraio 2027, per gli skipass.</span></div></div>
+        <div class="vs"><span class="n">2</span><div><b>Il primo circuito</b><span>Un comprensorio pilota, con rifugi, scuole e noleggi.</span></div></div>
+        <div class="vs"><span class="n">3</span><div><b>Gli altri comprensori</b><span>Uno alla volta, con le regole e i premi di ciascuno.</span></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="calendario" style="padding-top:30px" aria-labelledby="h-cal"><div class="wrap">
+  <div class="kicker rv">06 · IL CALENDARIO</div>
+  <h2 id="h-cal" class="rv">La stagione,<br><em>tappa per tappa.</em></h2>
+  <div class="cal rv">
+    <i class="fill"></i>
+    <div class="cs on"><span class="d"></span><small>18/12/2026 · IN CORSO</small><b>Parte la fase 1</b><span>Ogni skipass pagato con l'app è una possibilità.</span></div>
+    <div class="cs plan"><span class="d"></span><small>1/2/2027</small><b>Il wallet in MyPass</b><span>E la fase 2 prevista, con il suo regolamento.</span></div>
+    <div class="cs"><span class="d"></span><small>28/2/2027</small><b>Ultimo giorno della fase 1</b><span>Per gli skipass pagati con l'app.</span></div>
+    <div class="cs gold"><span class="d"></span><small>ENTRO L'8/3/2027</small><b>L'estrazione della Swift</b><span>Davanti a un notaio o a un funzionario della Camera di commercio.</span></div>
+    <div class="cs"><span class="d"></span><small>APRILE 2027</small><b>Il primo bilancio</b><span>Con i comprensori, per la stagione che viene.</span></div>
+  </div>
+</div></section>
+
+<section id="contatti" style="padding-top:30px" aria-labelledby="h-ct"><div class="wrap">
+  <div class="contact">
+    <div>
+      <div class="kicker rv">PARLIAMONE</div>
+      <h2 id="h-ct" class="rv">Porta il circuito<br><em>nel tuo comprensorio.</em></h2>
+      <p class="sub rv">Raccontaci il tuo comprensorio: impianti, rifugi, scuole e noleggi. Ti mostriamo come funziona il circuito e fissiamo insieme il primo incontro.</p>
+      <div class="cards rv d1">
+        <a class="ci" href="mailto:info@fingroove.it?subject=MyPass%20%C3%97%20FinGroove%20%C2%B7%20circuito%20nel%20comprensorio"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span><div><small>EMAIL</small><b>info@fingroove.it</b></div></a>
+        <a class="ci" href="https://www.fingroove.it/#community" rel="noopener"><span class="ic" style="background:rgba(1,191,168,.12);color:var(--fin)"><svg class="i"><use href="#i-arrow"/></svg></span><div><small>FINGROOVE</small><b>Le community già in campo · fingroove.it</b></div></a>
+        <a class="ci" href="https://mypass.ski/concorso-stagione-4x4/regolamento/" rel="noopener"><span class="ic" style="background:rgba(255,200,87,.12);color:var(--gold)"><svg class="i"><use href="#i-doc"/></svg></span><div><small>IL REGOLAMENTO</small><b>Stagione 4x4 su mypass.ski</b></div></a>
+      </div>
+    </div>
+    <form id="demo" class="rv d1" novalidate aria-labelledby="h-ct">
+      <div class="fr">
+        <label>Comprensorio o impianto<input name="comprensorio" required placeholder="Nome"></label>
+        <label>Ruolo<select name="ruolo"><option>Direzione</option><option>Biglietteria</option><option>Marketing</option><option>Rifugio, scuola o noleggio</option><option>Altro</option></select></label>
+      </div>
+      <div class="fr">
+        <label>Nome e cognome<input name="nome" required autocomplete="name"></label>
+        <label>Email o telefono<input name="contatto" required autocomplete="email" placeholder="Come ti ricontattiamo"></label>
+      </div>
+      <label>Messaggio (facoltativo)<textarea name="messaggio" placeholder="Quanti impianti, quali servizi vorreste nel circuito…"></textarea></label>
+      <button class="btn p" type="submit">Prepara la richiesta</button>
+      <p class="sent" id="sent" role="status">Abbiamo preparato l'email con i tuoi dati: inviala dal tuo programma di posta.</p>
+      <p class="fnote">Il modulo prepara un'email a info@fingroove.it: il sito non salva i tuoi dati.</p>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="eco"><span><i style="background:var(--fin)"></i>Fin</span><b>+</b><span><i style="background:var(--mar)"></i>Mar</span><b>+</b><span><i style="background:var(--ice)"></i>Tech</span><b>=</b><span class="og">OneGroove</span></div>
+  <span class="flinks"><a href="#partnership">La partnership</a><a href="#concorso">Il concorso</a><a href="#wallet">Il wallet</a><a href="#contatti">Parliamone</a><a href="https://www.fingroove.it" rel="noopener">fingroove.it</a><a href="mailto:info@fingroove.it">info@fingroove.it</a></span>
+  <span>MyPass Ski è un servizio di MyPass S.r.l. I marchi citati appartengono ai rispettivi titolari.</span>
+  <span>© 2026 FinGroove S.r.l. Società Benefit · Via Visconti di Modrone 28, 20122 Milano · C.F. e P.IVA 12850510962 · REA MI-2688021 · Capitale sociale € 10.000 i.v. · PEC fingroove@legalmail.it</span>
+</div></footer>
+
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* neve leggera */
+var cv=document.getElementById('snow'),cx=cv.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2),fl=[];
+function size(){W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;fl=[];var n=Math.round(innerWidth/14);for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.4+.4)*dpr,v:(Math.random()*.35+.15)*dpr,d:Math.random()*6.28})}
+size();addEventListener('resize',size);
+function snow(){cx.clearRect(0,0,W,H);cx.fillStyle='rgba(234,242,251,.55)';for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.v;f.d+=.01;f.x+=Math.sin(f.d)*.25*dpr;if(f.y>H){f.y=-4;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.28);cx.fill()}if(!reduce)requestAnimationFrame(snow)}
+if(!reduce)requestAnimationFrame(snow);
+/* comparsa */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+/* barra di lettura */
+var pr=document.getElementById('prog');
+addEventListener('scroll',function(){var p=Math.min(1,scrollY/(document.documentElement.scrollHeight-innerHeight));pr.style.width=(p*100)+'%'},{passive:true});
+/* modulo */
+var f=document.getElementById('demo');
+f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),ok=true;
+  ['comprensorio','nome','contatto'].forEach(function(k){var el=f.elements[k],v=(d.get(k)||'').toString().trim();el.setAttribute('aria-invalid',v?'false':'true');el.style.borderColor=v?'':'var(--mar)';if(!v)ok=false});
+  if(!ok){f.querySelector('[aria-invalid=true]').focus();return}
+  var body='Comprensorio: '+d.get('comprensorio')+'\nRuolo: '+d.get('ruolo')+'\nNome: '+d.get('nome')+'\nContatto: '+d.get('contatto')+'\n\n'+(d.get('messaggio')||'');
+  location.href='mailto:info@fingroove.it?subject='+encodeURIComponent('MyPass × FinGroove · circuito · '+d.get('comprensorio'))+'&body='+encodeURIComponent(body);
+  document.getElementById('sent').style.display='block'});
+})();
+</script>
+</body>
+</html>
